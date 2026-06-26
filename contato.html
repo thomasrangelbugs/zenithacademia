@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zenith — Contato</title>
+  <meta name="description" content="Zenith Academia — Treino inteligente. Resultados reais.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://zenithacademia.netlify.app/contato.html">
+  <meta property="og:title" content="Zenith Academia — Contato">
+  <meta property="og:description" content="Zenith Academia — Treino inteligente. Resultados reais.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zenithacademia.netlify.app/contato.html">
+  <meta property="og:image" content="assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/logo.png">
+</head>
+<body data-texture="6">
+<header>
+  <div class="container nav">
+    <a href="index.html" class="brand" aria-label="Zenith Academia">
+      <img src="assets/img/logo.png" alt="Logo Zenith" width="1200" height="400" decoding="async" fetchpriority="high">
+    </a>
+    <nav>
+      <button class="btn btn-ghost" id="navToggle" type="button" aria-controls="navLinks" aria-expanded="false">Menu</button>
+      <div id="navLinks">
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="aulas.html">Aulas</a>
+        <a href="horarios.html">Horários</a>
+        <a href="primeiro-treino.html">Primeiro Treino</a>
+        <a class="nav-link nav-meu-treino" href="https://academiazenith.com.br/zntSystem/index.php?class=LoginForm" target="_blank" rel="noopener">Meu Treino</a>
+        <a href="contato.html">Contato</a>
+        <a class="btn btn-primary" href="https://wa.me/5551990164661" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="badge">Contato</span>
+    <h1>Fala com a Zenith</h1>
+    <p>Chama no WhatsApp, manda mensagem por aqui ou encontra a gente no mapa. A equipe responde o quanto antes.</p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="stack">
+    <h2 class="mt-0">Onde estamos</h2>
+    <p class="mb-0"><strong>Academia Zenith</strong><br>
+       R. Conde D'Eu, 1182 - Centro, Venâncio Aires - RS, 95800-000</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3 class="mt-0">Mapa</h3>
+      <iframe class="map-embed" loading="lazy" allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Academia%20Zenith%20R.%20Conde%20D'Eu%2C%201182%20-%20Centro%2C%20Ven%C3%A2ncio%20Aires%20-%20RS%2C%2095800-000&output=embed">
+      </iframe>
+    </div>
+
+    <div class="card">
+      <h3 class="mt-0">Manda uma mensagem</h3>
+      <p class="mt-0">Se preferir, envie por aqui — cai direto na nossa caixa de contato.</p>
+
+      <form class="z-form" name="contato" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/obrigado.html">
+        <input type="hidden" name="form-name" value="contato">
+        <p class="sr-only">
+          <label>Não preencha este campo: <input name="bot-field"></label>
+        </p>
+
+        <div class="z-form-grid">
+          <label>
+            <span>Nome</span>
+            <input name="nome" autocomplete="name" required>
+          </label>
+          <label>
+            <span>WhatsApp</span>
+            <input name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(51) 99999-9999">
+          </label>
+        </div>
+
+        <label>
+          <span>E-mail (opcional)</span>
+          <input name="email" type="email" autocomplete="email" placeholder="voce@email.com">
+        </label>
+
+        <label>
+          <span>Mensagem</span>
+          <textarea name="mensagem" required placeholder="Quero saber sobre planos, horários ou fazer uma aula experimental."></textarea>
+        </label>
+
+        <button class="btn btn-primary" type="submit">Enviar</button>
+        <p class="z-form-note">Ao enviar, você concorda em ser contatado pela equipe Zenith.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="cta mt-20">
+    <span class="badge">Atalho rápido</span>
+    <h2 class="mt-16">Prefere falar direto?</h2>
+    <p>WhatsApp e Instagram num clique — sem perder tempo.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://wa.me/5551990164661" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/zenith.academia/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© ZENITH ACADEMIA LTDA - CNPJ 54.330.309/0001-79</p>
+  </div>
+</footer>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zenithacademia.netlify.app/sitemap.xml
+
+

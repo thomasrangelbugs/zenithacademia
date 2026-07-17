@@ -1,41 +1,67 @@
-﻿# Zenith Academia
+# Zenith Academia
 
-> Site institucional da academia Zenith em formato comercial e responsivo.
+Site institucional multipágina da Zenith Academia com aulas, horários, primeiro treino, contato, calculadora de IMC e acesso ao zntSystem externo.
 
-## Sobre o projeto
+## Estado do projeto
 
-Site institucional desenvolvido para a Zenith Academia, apresentando planos, aulas, modalidades, horarios, beneficios, depoimentos e contato via WhatsApp. Inclui calculadora de IMC, FAQ, galeria visual, integracao com zntSystem e divulgacao do sistema de treino online.
+Aplicação web estática executada no navegador. O repositório não define etapa de instalação nem de compilação, salvo quando indicado abaixo.
 
-## Funcionalidades principais
+## Funcionalidades
 
-- Pagina institucional responsiva e comercial
-- Planos, aulas, modalidades e horarios
-- Calculadora de IMC e FAQ
-- Depoimentos e galeria visual
-- Contato WhatsApp e integracao zntSystem
-- Divulgacao do treino online
+- Home comercial
+- Aulas e horários
+- Página primeiro treino
+- Calculadora de IMC
+- Contato
+- 404, sitemap e robots
+- Links para zntSystem
 
-## Tecnologias utilizadas
+## Tecnologias
 
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
-- Netlify
 
-## Como executar
+## Estrutura principal
 
-Abra index.html no navegador.
+- `index.html — home`
+- `sobre.html, aulas.html e horarios.html`
+- `primeiro-treino.html`
+- `contato.html e obrigado.html — formulário`
+- `404.html`
+- `assets/ — CSS, JS e imagens`
+- `robots.txt e sitemap.xml`
 
-## Deploy / Demonstracao
+## Executar localmente
 
-https://zenithacademia.netlify.app/
+Não há dependências de pacote nem comando de build registrado para este projeto. Abra `index.html` em um navegador moderno.
 
-## Repositorio
+## Como usar
 
-[github.com/thomasrangelbugs/zenithacademia](https://github.com/thomasrangelbugs/zenithacademia)
+- Revise horários, contatos e links externos antes da publicação.
+- Teste a calculadora de IMC.
+- Envie o formulário de contato somente em ambiente que processe formulários Netlify.
 
-## Autor
+## Integrações
 
-**Thomas Rangel Bugs**
+- Formulário `contato` usa Netlify Forms e redireciona para `/obrigado.html`.
+- Links de treino apontam para `academiazenith.com.br/zntSystem`.
+- Compartilhamento de IMC abre WhatsApp.
 
-Desenvolvido para portfolio, estudo e pratica de desenvolvimento web/mobile.
+## Testes
+
+Não foi identificado script de teste automatizado. Valide manualmente os fluxos descritos em **Como usar**, em desktop e em viewport móvel.
+
+## Publicação
+
+O projeto não contém configuração de deploy. Sirva os arquivos estáticos preservando a estrutura de pastas e usando o arquivo de entrada indicado acima.
+
+## Limitações e segurança
+
+- Calculadora de IMC é informativa e não substitui avaliação profissional.
+- O zntSystem é externo a este código.
+- Não foi identificado `netlify.toml`; configure a hospedagem estática e o processamento do formulário no provedor.
+
+## Repositório
+
+[redobrai-del/thomas-projetos](https://github.com/redobrai-del/thomas-projetos)

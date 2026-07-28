@@ -1,67 +1,50 @@
 # Zenith Academia
 
-Site institucional multipágina da Zenith Academia com aulas, horários, primeiro treino, contato, calculadora de IMC e acesso ao zntSystem externo.
+Landing page institucional da Zenith Academia, desenvolvida como uma experiência de página única com navegação por âncoras, conteúdo responsivo e interações orientadas por scroll.
 
-## Estado do projeto
+## Experiência
 
-Aplicação web estática executada no navegador. O repositório não define etapa de instalação nem de compilação, salvo quando indicado abaixo.
-
-## Funcionalidades
-
-- Home comercial
-- Aulas e horários
-- Página primeiro treino
-- Calculadora de IMC
-- Contato
-- 404, sitemap e robots
-- Links para zntSystem
+- Hero institucional com chamada para o primeiro treino
+- Menu fixo com indicação automática da seção atual
+- Barra superior de progresso da leitura
+- Experiência Zenith e jornada do primeiro treino
+- Galeria editorial da estrutura com ampliação
+- Modalidades com conteúdo interativo
+- Grade de aulas filtrada por dia
+- Horários de funcionamento
+- Acesso externo ao zntSystem
+- Contato, WhatsApp, Instagram, mapa e rota
+- Layout específico para desktop, tablet e celular
+- Animações compatíveis com `prefers-reduced-motion`
 
 ## Tecnologias
 
-- HTML5
-- CSS3
-- JavaScript
+- HTML5 semântico
+- CSS3 responsivo
+- JavaScript sem dependências
 
-## Estrutura principal
+## Estrutura
 
-- `index.html — home`
-- `sobre.html, aulas.html e horarios.html`
-- `primeiro-treino.html`
-- `contato.html e obrigado.html — formulário`
-- `404.html`
-- `assets/ — CSS, JS e imagens`
-- `robots.txt e sitemap.xml`
+- `index.html` — landing page principal
+- `assets/css/style.css` — sistema visual e responsividade
+- `assets/js/app.js` — navegação, scroll, interações e galeria
+- `assets/img/` — identidade e fotografias
+- `404.html` — página de erro
+- `obrigado.html` — confirmação de contato
+- `sobre.html`, `aulas.html`, `horarios.html`, `primeiro-treino.html` e `contato.html` — redirecionamentos de compatibilidade para as novas seções
+- `robots.txt` e `sitemap.xml` — indexação
 
 ## Executar localmente
 
-Não há dependências de pacote nem comando de build registrado para este projeto. Abra `index.html` em um navegador moderno.
-
-## Como usar
-
-- Revise horários, contatos e links externos antes da publicação.
-- Teste a calculadora de IMC.
-- Envie o formulário de contato somente em ambiente que processe formulários Netlify.
+Não há dependências ou etapa de compilação. Abra `index.html` em um navegador moderno ou sirva a pasta em qualquer hospedagem estática.
 
 ## Integrações
 
-- Formulário `contato` usa Netlify Forms e redireciona para `/obrigado.html`.
-- Links de treino apontam para `academiazenith.com.br/zntSystem`.
-- Compartilhamento de IMC abre WhatsApp.
-
-## Testes
-
-Não foi identificado script de teste automatizado. Valide manualmente os fluxos descritos em **Como usar**, em desktop e em viewport móvel.
+- Conversão e atendimento pelo WhatsApp
+- Perfil oficial no Instagram
+- Google Maps incorporado
+- zntSystem externo para alunos
 
 ## Publicação
 
-O projeto não contém configuração de deploy. Sirva os arquivos estáticos preservando a estrutura de pastas e usando o arquivo de entrada indicado acima.
-
-## Limitações e segurança
-
-- Calculadora de IMC é informativa e não substitui avaliação profissional.
-- O zntSystem é externo a este código.
-- Não foi identificado `netlify.toml`; configure a hospedagem estática e o processamento do formulário no provedor.
-
-## Repositório
-
-[redobrai-del/thomas-projetos](https://github.com/redobrai-del/thomas-projetos)
+O projeto pode ser publicado diretamente como site estático. Antes da publicação, confirme horários, modalidades, telefone, endereço e links externos.

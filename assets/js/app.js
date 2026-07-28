@@ -1,259 +1,200 @@
+(() => {
+  "use strict";
 
-(function(){
   const root = document.documentElement;
-  const body = document.body;
-  if(!root || !body) return;
+  const header = document.querySelector(".site-header");
+  const progress = document.querySelector("#progressBar");
+  const fab = document.querySelector(".whatsapp-fab");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let track = document.querySelector('.scroll-progress-wrap');
-  if(!track){
-    track = document.createElement('div');
-    const bar = document.createElement('div');
-    track.className = 'scroll-progress-wrap';
-    track.setAttribute('aria-hidden', 'true');
-    bar.className = 'scroll-progress-bar';
-    track.appendChild(bar);
-    body.appendChild(track);
+  function updateScroll() {
+    const max = root.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    if (progress) progress.style.transform = `scaleX(${ratio})`;
+    header?.classList.toggle("scrolled", window.scrollY > 20);
+    fab?.classList.toggle("visible", window.scrollY > 520);
+    if (!reduceMotion) root.style.setProperty("--hero-shift", `${Math.min(window.scrollY * .12, 90)}px`);
   }
 
-  let rafId = null;
-  function updateProgress(){
-    rafId = null;
-    const maxScroll = root.scrollHeight - window.innerHeight;
-    const ratio = maxScroll <= 0 ? 1 : Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    root.style.setProperty('--scroll-progress', ratio.toFixed(4));
-
-    if(ratio >= 0.995) track.classList.add('is-complete');
-    else track.classList.remove('is-complete');
-  }
-
-  function requestUpdate(){
-    if(rafId === null) rafId = window.requestAnimationFrame(updateProgress);
-  }
-
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate, { passive: true });
-  window.addEventListener('load', requestUpdate);
-  document.addEventListener('DOMContentLoaded', requestUpdate);
-  requestUpdate();
-})();
-
-(function(){
-  const toggle = document.querySelector('#navToggle');
-  const menu = document.querySelector('#navLinks');
-  if(!toggle || !menu) return;
-  // A11y
-  toggle.setAttribute('aria-controls', menu.id || 'navLinks');
-  toggle.setAttribute('aria-expanded', 'false');
-
-  function setExpanded(isOpen){
-    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-  }
-  function closeMenu(){
-    if(menu.classList.contains('open')){
-      menu.classList.remove('open');
-      setExpanded(false);
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        updateScroll();
+        ticking = false;
+      });
+      ticking = true;
     }
+  }, { passive: true });
+  window.addEventListener("resize", updateScroll, { passive: true });
+  updateScroll();
+
+  const menuButton = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".site-nav");
+  function closeMenu() {
+    menuButton?.setAttribute("aria-expanded", "false");
+    nav?.classList.remove("open");
+    document.body.classList.remove("menu-open");
   }
-
-  toggle.addEventListener('click', (e)=>{
-    e.stopPropagation();
-    const isOpen = menu.classList.toggle('open');
-    setExpanded(isOpen);
+  menuButton?.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") !== "true";
+    menuButton.setAttribute("aria-expanded", String(open));
+    nav?.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
   });
-  menu.addEventListener('click', (e)=>{ if(e.target && e.target.tagName === 'A'){ closeMenu(); } });
-  document.addEventListener('click', (e)=>{ if(menu.classList.contains('open') && !menu.contains(e.target) && e.target !== toggle){ closeMenu(); } });
-  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ closeMenu(); } });
-
-  // Se o usuário redimensionar para desktop, fecha o menu mobile
-  window.addEventListener('resize', ()=>{ if(window.innerWidth > 980) closeMenu(); }, { passive: true });
-})();
-
-// ===== Link ativo na navegação (sem inline style) =====
-(function(){
-  const nav = document.getElementById('navLinks');
-  if(!nav) return;
-
-  const links = Array.from(nav.querySelectorAll('a[href]'));
-  const current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-
-  links.forEach((a)=>{
-    const href = (a.getAttribute('href') || '').trim();
-    if(!href) return;
-    if(href.startsWith('#')) return;
-    if(/^(https?:)?\/\//i.test(href)) return;
-    if(href.startsWith('mailto:') || href.startsWith('tel:')) return;
-
-    const file = href.split('/').pop().toLowerCase();
-    if(file === current){
-      a.classList.add('active');
-      a.setAttribute('aria-current', 'page');
-    }
-  });
-})();
-
-// ===== Botão flutuante WhatsApp (conversão + mobile) =====
-(function(){
-  try{
-    if(document.querySelector('.fab-wa')) return;
-
-    const url = 'https://wa.me/5551990164661';
-    const fab = document.createElement('a');
-    fab.className = 'fab-wa';
-    fab.href = url;
-    fab.target = '_blank';
-    fab.rel = 'noopener';
-    fab.setAttribute('aria-label', 'Falar no WhatsApp');
-    fab.innerHTML = '<strong>WhatsApp</strong><span>Falar agora</span>';
-
-    document.body.appendChild(fab);
-
-    function onScroll(){
-      if(window.scrollY > 180) fab.classList.add('show');
-      else fab.classList.remove('show');
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  } catch(e){
-    console.error('WhatsApp FAB error:', e);
-  }
-})();
-
-// ===== Lightbox da galeria =====
-(function () {
-  const galleryImgs = Array.from(document.querySelectorAll('.gallery img'));
-  if (!galleryImgs.length) return;
-
-  const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightboxImg');
-  const btnPrev = lb.querySelector('.lb-prev');
-  const btnNext = lb.querySelector('.lb-next');
-  const btnClose = lb.querySelector('.lb-close');
-
-  let idx = 0;
-
-  function openAt(i){
-    idx = (i + galleryImgs.length) % galleryImgs.length;
-    lbImg.src = galleryImgs[idx].getAttribute('src');
-    lbImg.alt = galleryImgs[idx].getAttribute('alt') || 'Imagem ampliada';
-    lb.classList.add('open');
-    document.documentElement.classList.add('lb-lock');
-    document.body.classList.add('lb-lock');
-    lb.setAttribute('aria-hidden', 'false');
-  }
-  function close(){
-    lb.classList.remove('open');
-    document.documentElement.classList.remove('lb-lock');
-    document.body.classList.remove('lb-lock');
-    lb.setAttribute('aria-hidden', 'true');
-  }
-  function next(){ openAt(idx + 1); }
-  function prev(){ openAt(idx - 1); }
-
-  // Clique nas miniaturas
-  galleryImgs.forEach((img, i) => {
-    img.style.cursor = 'zoom-in';
-    img.addEventListener('click', () => openAt(i));
+  nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
   });
 
-  // Controles
-  btnClose.addEventListener('click', close);
-  btnNext.addEventListener('click', next);
-  btnPrev.addEventListener('click', prev);
-
-  // Fecha ao clicar no fundo (não nos botões ou imagem)
-  lb.addEventListener('click', (e) => {
-    if (e.target === lb) close();
-  });
-
-  // Teclado
-  document.addEventListener('keydown', (e) => {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowRight') next();
-    else if (e.key === 'ArrowLeft') prev();
-  });
-})();
-
-// ===== Scroll reveal + header motion (Zenith upgrade) =====
-(function(){
-  function initZenithMotion(){
-    try{
-      var selectors = [
-        'section',
-        '.hero',
-        '.promo-card',
-        '.card',
-        '.card-verde',
-        '.caixa-verde',
-        '.box-verde',
-        '.mmc-card'
-      ];
-
-      var candidates = Array.prototype.slice.call(
-        document.querySelectorAll(selectors.join(','))
-      );
-
-      // limpa estados antigos
-      candidates.forEach(function(el){ el.classList.remove('reveal','reveal-visible'); });
-
-      if(candidates.length && 'IntersectionObserver' in window){
-        candidates.forEach(function(el){ el.classList.add('reveal'); });
-
-        var observer = new IntersectionObserver(function(entries){ 
-          entries.forEach(function(entry){ 
-            if(entry.isIntersecting){
-              entry.target.classList.add('reveal-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-
-        candidates.forEach(function(el){ observer.observe(el); });
-
-        // Fallback: garante tudo visível se algo travar
-        setTimeout(function(){
-          document.querySelectorAll('.reveal').forEach(function(el){ 
-            if(!el.classList.contains('reveal-visible')){
-              el.classList.add('reveal-visible');
-            }
-          });
-        }, 2000);
-      } else {
-        // Navegador sem IntersectionObserver: mostra tudo
-        candidates.forEach(function(el){
-          el.classList.add('reveal-visible');
-        });
-      }
-
-      var body = document.body;
-      function onScroll(){
-        if(window.scrollY > 16){
-          body.classList.add('is-scrolled');
-        } else {
-          body.classList.remove('is-scrolled');
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
         }
-      }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    } catch(e){
-      console.error('Zenith motion script error:', e);
-    }
-  }
-
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', initZenithMotion);
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -40px" });
+    reveals.forEach((item, index) => {
+      item.style.transitionDelay = `${Math.min(index % 3, 2) * 70}ms`;
+      revealObserver.observe(item);
+    });
   } else {
-    initZenithMotion();
+    reveals.forEach(item => item.classList.add("in-view"));
   }
 
-  window.addEventListener('pageshow', function(e){
-    if(e.persisted) initZenithMotion();
-  });
+  const sectionLinks = [...document.querySelectorAll(".site-nav a[href^='#']")];
+  const sections = [...document.querySelectorAll("[data-section][id]")];
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        sectionLinks.forEach(link => {
+          const active = link.getAttribute("href") === `#${entry.target.id}`;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+    sections.forEach(section => sectionObserver.observe(section));
+  }
 
-  document.addEventListener('visibilitychange', function(){
-    if(document.visibilityState === 'visible'){
-      setTimeout(initZenithMotion, 150);
+  const modalityData = {
+    musculacao: {
+      title: "Musculação",
+      tag: "Força • Condicionamento • Evolução",
+      description: "Treino estruturado para ganhar força, melhorar o condicionamento e alcançar resultados com orientação.",
+      image: "assets/img/galeria2.jpg",
+      alt: "Área de musculação da Zenith"
+    },
+    bodycombat: {
+      title: "Bodycombat",
+      tag: "Cardio • Energia • Artes marciais",
+      description: "Cardio intenso inspirado em artes marciais, sem contato, para liberar energia e elevar o condicionamento.",
+      image: "assets/img/galeria3.jpg",
+      alt: "Ambiente de treino da Zenith"
+    },
+    bodypump: {
+      title: "Bodypump",
+      tag: "Força • Ritmo • Corpo inteiro",
+      description: "Barra, anilhas e música em um treino completo para fortalecer, definir e manter a motivação.",
+      image: "assets/img/galeria2.jpg",
+      alt: "Equipamentos para treino de força"
+    },
+    bodybalance: {
+      title: "Bodybalance",
+      tag: "Mobilidade • Equilíbrio • Bem-estar",
+      description: "Movimentos inspirados em yoga, tai chi e pilates para melhorar postura, equilíbrio e consciência corporal.",
+      image: "assets/img/galeria1.jpg",
+      alt: "Espaço interno da Zenith"
+    },
+    powerjump: {
+      title: "Powerjump",
+      tag: "Cardio • Diversão • Intensidade",
+      description: "Coreografias no mini-trampolim para aumentar o gasto energético com uma aula dinâmica e contagiante.",
+      image: "assets/img/galeria4.jpg",
+      alt: "Unidade da Zenith Academia"
+    },
+    funcional: {
+      title: "Funcional & Dance",
+      tag: "Movimento • Performance • Comunidade",
+      description: "Aulas variadas para desenvolver capacidades físicas, movimentar o corpo e treinar em grupo.",
+      image: "assets/img/galeria3.jpg",
+      alt: "Ambiente Zenith para aulas coletivas"
     }
+  };
+
+  const modalityImage = document.querySelector("#modalityImage");
+  const modalityTitle = document.querySelector("#modalityTitle");
+  const modalityTag = document.querySelector("#modalityTag");
+  const modalityDescription = document.querySelector("#modalityDescription");
+  document.querySelectorAll(".modality-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      const data = modalityData[tab.dataset.modality];
+      if (!data) return;
+      document.querySelectorAll(".modality-tab").forEach(item => {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      modalityImage?.classList.add("changing");
+      window.setTimeout(() => {
+        if (modalityImage) {
+          modalityImage.src = data.image;
+          modalityImage.alt = data.alt;
+          modalityImage.classList.remove("changing");
+        }
+      }, 160);
+      if (modalityTitle) modalityTitle.textContent = data.title;
+      if (modalityTag) modalityTag.textContent = data.tag;
+      if (modalityDescription) modalityDescription.textContent = data.description;
+    });
   });
 
+  const schedules = {
+    segunda: [["19:00", "BODYCOMBAT", "60 min"], ["20:00", "POWERJUMP", "45 min"]],
+    terca: [["12:00", "POWERJUMP", "30 min"], ["12:30", "BODYCOMBAT", "30 min"], ["18:15", "BODYPUMP", "45 min"], ["19:00", "BODYPUMP", "45 min"], ["20:00", "DANCE HITS", ""]],
+    quarta: [["12:00", "FUNCIONAL", ""], ["19:00", "FUNCIONAL", ""], ["20:00", "BODYBALANCE", ""]],
+    quinta: [["12:00", "BODYPUMP", "30 min"], ["19:00", "POWERJUMP", "60 min"], ["20:00", "BODYCOMBAT", "45 min"]],
+    sexta: [["12:00", "BODYBALANCE", ""], ["19:00", "BODYPUMP", ""]]
+  };
+  const scheduleList = document.querySelector("#scheduleList");
+  function renderSchedule(day) {
+    if (!scheduleList) return;
+    scheduleList.innerHTML = schedules[day].map((item, index) =>
+      `<div class="schedule-row" style="animation-delay:${index * 45}ms"><time>${item[0]}</time><strong>${item[1]}</strong><span>${item[2]}</span></div>`
+    ).join("");
+  }
+  document.querySelectorAll(".day-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".day-tab").forEach(item => {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      renderSchedule(tab.dataset.day);
+    });
+  });
+  renderSchedule("segunda");
+
+  const lightbox = document.querySelector("#lightbox");
+  const lightboxImage = document.querySelector("#lightboxImage");
+  document.querySelectorAll("[data-gallery]").forEach(item => {
+    item.addEventListener("click", () => {
+      if (!lightbox || !lightboxImage) return;
+      lightboxImage.src = item.dataset.gallery;
+      lightboxImage.alt = item.querySelector("img")?.alt || "Imagem ampliada da Zenith";
+      if (typeof lightbox.showModal === "function") lightbox.showModal();
+    });
+  });
+  document.querySelector(".lightbox-close")?.addEventListener("click", () => lightbox?.close());
+  lightbox?.addEventListener("click", event => {
+    if (event.target === lightbox) lightbox.close();
+  });
+
+  const year = document.querySelector("#currentYear");
+  if (year) year.textContent = String(new Date().getFullYear());
 })();

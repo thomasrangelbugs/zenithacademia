@@ -85,56 +85,102 @@
   const modalityData = {
     musculacao: {
       title: "Musculação",
+      number: "01",
       tag: "Força • Condicionamento • Evolução",
       description: "Treino estruturado para ganhar força, melhorar o condicionamento e alcançar resultados com orientação.",
-      image: "assets/img/galeria2.jpg",
-      alt: "Área de musculação da Zenith"
+      image: "assets/img/modalidade-musculacao.jpg",
+      alt: "Aluno realizando agachamento orientado por um treinador"
     },
     bodycombat: {
       title: "Bodycombat",
+      number: "02",
       tag: "Cardio • Energia • Artes marciais",
       description: "Cardio intenso inspirado em artes marciais, sem contato, para liberar energia e elevar o condicionamento.",
-      image: "assets/img/galeria3.jpg",
-      alt: "Ambiente de treino da Zenith"
+      image: "assets/img/modalidade-bodycombat.jpg",
+      alt: "Grupo praticando movimentos de artes marciais em uma aula de Bodycombat"
     },
     bodypump: {
       title: "Bodypump",
+      number: "03",
       tag: "Força • Ritmo • Corpo inteiro",
       description: "Barra, anilhas e música em um treino completo para fortalecer, definir e manter a motivação.",
-      image: "assets/img/galeria2.jpg",
-      alt: "Equipamentos para treino de força"
+      image: "assets/img/modalidade-bodypump.jpg",
+      alt: "Grupo treinando agachamento com barras em uma aula de Bodypump"
     },
     bodybalance: {
       title: "Bodybalance",
+      number: "04",
       tag: "Mobilidade • Equilíbrio • Bem-estar",
       description: "Movimentos inspirados em yoga, tai chi e pilates para melhorar postura, equilíbrio e consciência corporal.",
-      image: "assets/img/galeria1.jpg",
-      alt: "Espaço interno da Zenith"
+      image: "assets/img/modalidade-bodybalance.jpg",
+      alt: "Grupo praticando equilíbrio e mobilidade em uma aula de Bodybalance"
     },
     powerjump: {
       title: "Powerjump",
+      number: "05",
       tag: "Cardio • Diversão • Intensidade",
       description: "Coreografias no mini-trampolim para aumentar o gasto energético com uma aula dinâmica e contagiante.",
-      image: "assets/img/galeria4.jpg",
-      alt: "Unidade da Zenith Academia"
+      image: "assets/img/modalidade-powerjump.jpg",
+      alt: "Grupo realizando uma aula de Powerjump em mini-trampolins"
     },
     funcional: {
       title: "Funcional & Dance",
+      number: "06",
       tag: "Movimento • Performance • Comunidade",
       description: "Aulas variadas para desenvolver capacidades físicas, movimentar o corpo e treinar em grupo.",
-      image: "assets/img/galeria3.jpg",
-      alt: "Ambiente Zenith para aulas coletivas"
+      image: "assets/img/modalidade-funcional-dance.jpg",
+      alt: "Grupo realizando movimentos coordenados em uma aula funcional e de dança"
     }
   };
 
+  const modalityCard = document.querySelector("#modalityCard");
   const modalityImage = document.querySelector("#modalityImage");
+  const modalityFrontTitle = document.querySelector("#modalityFrontTitle");
   const modalityTitle = document.querySelector("#modalityTitle");
   const modalityTag = document.querySelector("#modalityTag");
   const modalityDescription = document.querySelector("#modalityDescription");
+  const modalityNumber = document.querySelector(".modality-back-top span");
+  const modalityFrontFlip = document.querySelector('[data-flip="details"]');
+  const modalityBackFlip = document.querySelector('[data-flip="image"]');
+  const modalityCta = document.querySelector("#modalityCta");
+  const modalityHover = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
+
+  function setCardFlipped(flipped) {
+    modalityCard?.classList.toggle("is-flipped", flipped);
+    modalityCard?.setAttribute("aria-label", `${modalityTitle?.textContent || "Modalidade"}. ${flipped ? "Detalhes visíveis. Pressione Enter para voltar à imagem." : "Pressione Enter para ver os detalhes."}`);
+    modalityFrontFlip?.setAttribute("aria-expanded", String(flipped));
+    if (modalityFrontFlip) modalityFrontFlip.tabIndex = flipped ? -1 : 0;
+    if (modalityBackFlip) modalityBackFlip.tabIndex = flipped ? 0 : -1;
+    if (modalityCta) modalityCta.tabIndex = flipped ? 0 : -1;
+  }
+
+  modalityCard?.addEventListener("click", event => {
+    if (event.target.closest("a, button")) return;
+    if (modalityHover.matches) return;
+    setCardFlipped(!modalityCard.classList.contains("is-flipped"));
+  });
+  modalityCard?.addEventListener("keydown", event => {
+    if (event.target !== modalityCard || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault();
+    setCardFlipped(!modalityCard.classList.contains("is-flipped"));
+  });
+  modalityCard?.addEventListener("mouseenter", () => {
+    if (modalityHover.matches) setCardFlipped(true);
+  });
+  modalityCard?.addEventListener("mouseleave", () => {
+    if (modalityHover.matches) setCardFlipped(false);
+  });
+  modalityFrontFlip?.addEventListener("click", () => setCardFlipped(true));
+  modalityBackFlip?.addEventListener("click", () => setCardFlipped(false));
+  modalityCta?.addEventListener("click", event => {
+    event.stopPropagation();
+  });
+
   document.querySelectorAll(".modality-tab").forEach(tab => {
     tab.addEventListener("click", () => {
       const data = modalityData[tab.dataset.modality];
       if (!data) return;
+      setCardFlipped(false);
       document.querySelectorAll(".modality-tab").forEach(item => {
         const active = item === tab;
         item.classList.toggle("active", active);
@@ -148,18 +194,28 @@
           modalityImage.classList.remove("changing");
         }
       }, 160);
+      if (modalityFrontTitle) modalityFrontTitle.textContent = data.title;
       if (modalityTitle) modalityTitle.textContent = data.title;
       if (modalityTag) modalityTag.textContent = data.tag;
       if (modalityDescription) modalityDescription.textContent = data.description;
+      if (modalityNumber) modalityNumber.textContent = data.number;
+      if (modalityCta) {
+        modalityCta.href = `https://wa.me/5551990164661?text=${encodeURIComponent(`Olá! Quero experimentar ${data.title} na Zenith.`)}`;
+      }
+      if (window.innerWidth <= 760) {
+        window.setTimeout(() => {
+          modalityCard?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        }, 180);
+      }
     });
   });
 
   const schedules = {
-    segunda: [["19:00", "BODYCOMBAT", "60 min"], ["20:00", "POWERJUMP", "45 min"]],
-    terca: [["12:00", "POWERJUMP", "30 min"], ["12:30", "BODYCOMBAT", "30 min"], ["18:15", "BODYPUMP", "45 min"], ["19:00", "BODYPUMP", "45 min"], ["20:00", "DANCE HITS", ""]],
-    quarta: [["12:00", "FUNCIONAL", ""], ["19:00", "FUNCIONAL", ""], ["20:00", "BODYBALANCE", ""]],
-    quinta: [["12:00", "BODYPUMP", "30 min"], ["19:00", "POWERJUMP", "60 min"], ["20:00", "BODYCOMBAT", "45 min"]],
-    sexta: [["12:00", "BODYBALANCE", ""], ["19:00", "BODYPUMP", ""]]
+    segunda: [["19:00", "BODYCOMBAT", ""], ["20:00", "POWERJUMP", ""]],
+    terca: [["18:15", "BODYPUMP", ""], ["19:00", "BODYPUMP", ""]],
+    quarta: [["18:15", "FUNCIONAL", ""], ["19:00", "POWERJUMP", ""]],
+    quinta: [["12:00", "BODYPUMP", ""], ["19:00", "BODYBALANCE", ""]],
+    sexta: [["19:00", "BODYPUMP HEAVY", ""]]
   };
   const scheduleList = document.querySelector("#scheduleList");
   function renderSchedule(day) {

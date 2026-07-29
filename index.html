@@ -34,6 +34,32 @@
       "postalCode": "95800-000",
       "addressCountry": "BR"
     },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "05:00",
+        "closes": "22:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "08:00",
+        "closes": "11:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "14:00",
+        "closes": "17:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "PublicHolidays",
+        "opens": "14:00",
+        "closes": "17:00"
+      }
+    ],
     "sameAs": ["https://www.instagram.com/zenith.academia/"]
   }
   </script>
@@ -55,9 +81,9 @@
 
       <nav class="site-nav" id="siteNav" aria-label="Navegação principal">
         <a class="nav-system" href="https://academiazenith.com.br/zntSystem/index.php?class=LoginForm" target="_blank" rel="noopener">Meu treino <span>↗</span></a>
+        <a href="#modalidades">Modalidades</a>
         <a href="#experiencia">Experiência</a>
         <a href="#estrutura">Estrutura</a>
-        <a href="#modalidades">Modalidades</a>
         <a href="#horarios">Horários</a>
         <a href="#contato">Contato</a>
       </nav>
@@ -83,11 +109,61 @@
         </div>
       </div>
       <div class="shell hero-foot reveal">
-        <div><small>Segunda a sexta</small><strong>05:30 — 22:00</strong></div>
+        <div><a href="#horarios"><small>Funcionamento</small><strong>Ver horários completos ↓</strong></a></div>
         <div><small>Localização</small><strong>Centro, Venâncio Aires</strong></div>
         <div><small>Treino conectado</small><strong>zntSystem</strong></div>
       </div>
-      <a class="scroll-cue" href="#experiencia" aria-label="Rolar para a próxima seção"><span></span></a>
+      <a class="scroll-cue" href="#modalidades" aria-label="Rolar para as modalidades"><span></span></a>
+    </section>
+
+    <section class="section modalities" id="modalidades" data-section>
+      <div class="shell">
+        <div class="section-heading heading-row reveal">
+          <div><p class="kicker">Modalidades</p><h2>Movimento para<br>todos os <span>ritmos.</span></h2></div>
+          <p>Da força à mobilidade, encontre uma experiência que combina com o seu objetivo e mantém a motivação em alta.</p>
+        </div>
+
+        <div class="modality-browser reveal">
+          <div class="modality-list" role="tablist" aria-label="Escolha uma modalidade">
+            <button class="modality-tab active" type="button" role="tab" aria-selected="true" data-modality="musculacao"><span>01</span>Musculação<i>↗</i></button>
+            <button class="modality-tab" type="button" role="tab" aria-selected="false" data-modality="bodycombat"><span>02</span>Bodycombat<i>↗</i></button>
+            <button class="modality-tab" type="button" role="tab" aria-selected="false" data-modality="bodypump"><span>03</span>Bodypump<i>↗</i></button>
+            <button class="modality-tab" type="button" role="tab" aria-selected="false" data-modality="bodybalance"><span>04</span>Bodybalance<i>↗</i></button>
+            <button class="modality-tab" type="button" role="tab" aria-selected="false" data-modality="powerjump"><span>05</span>Powerjump<i>↗</i></button>
+            <button class="modality-tab" type="button" role="tab" aria-selected="false" data-modality="funcional"><span>06</span>Funcional & Dance<i>↗</i></button>
+          </div>
+          <div class="modality-detail" aria-live="polite">
+            <div class="modality-card" id="modalityCard" role="group" tabindex="0" aria-label="Musculação. Pressione Enter para ver os detalhes.">
+              <div class="modality-card-inner">
+                <div class="modality-face modality-front">
+                  <img id="modalityImage" src="assets/img/modalidade-musculacao.jpg" alt="Aluno realizando agachamento orientado por um treinador" width="1536" height="1024" loading="lazy">
+                  <div class="modality-front-shade" aria-hidden="true"></div>
+                  <div class="modality-front-copy">
+                    <div>
+                      <p>Modalidade selecionada</p>
+                      <h3 id="modalityFrontTitle">Musculação</h3>
+                    </div>
+                    <button class="modality-flip" type="button" data-flip="details" aria-controls="modalityCard" aria-expanded="false"><i aria-hidden="true">↻</i> Toque para saber mais</button>
+                  </div>
+                </div>
+                <div class="modality-face modality-back">
+                  <div class="modality-back-top">
+                    <span>01</span>
+                    <button class="modality-flip-back" type="button" data-flip="image" tabindex="-1" aria-label="Voltar para a imagem">↻</button>
+                  </div>
+                  <div class="modality-copy">
+                    <p id="modalityTag">Força • Condicionamento • Evolução</p>
+                    <h3 id="modalityTitle">Musculação</h3>
+                    <p id="modalityDescription">Treino estruturado para ganhar força, melhorar o condicionamento e alcançar resultados com orientação.</p>
+                    <a id="modalityCta" href="https://wa.me/5551990164661?text=Olá!%20Quero%20conhecer%20as%20modalidades%20da%20Zenith." target="_blank" rel="noopener" tabindex="-1">Experimentar esta modalidade <span>↗</span></a>
+                  </div>
+                  <small>Toque novamente para voltar à imagem</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="digital section" id="meu-treino" aria-labelledby="digital-title">
@@ -186,43 +262,15 @@
       </div>
     </section>
 
-    <section class="section modalities" id="modalidades" data-section>
-      <div class="shell">
-        <div class="section-heading heading-row reveal">
-          <div><p class="kicker">Modalidades</p><h2>Movimento para<br>todos os <span>ritmos.</span></h2></div>
-          <p>Da força à mobilidade, encontre uma experiência que combina com o seu objetivo e mantém a motivação em alta.</p>
-        </div>
-
-        <div class="modality-browser reveal">
-          <div class="modality-list" role="tablist" aria-label="Escolha uma modalidade">
-            <button class="modality-tab active" type="button" role="tab" aria-selected="true" data-modality="musculacao"><span>01</span>Musculação<i>↗</i></button>
-            <button class="modality-tab" type="button" role="tab" aria-selected="false" data-modality="bodycombat"><span>02</span>Bodycombat<i>↗</i></button>
-            <button class="modality-tab" type="button" role="tab" aria-selected="false" data-modality="bodypump"><span>03</span>Bodypump<i>↗</i></button>
-            <button class="modality-tab" type="button" role="tab" aria-selected="false" data-modality="bodybalance"><span>04</span>Bodybalance<i>↗</i></button>
-            <button class="modality-tab" type="button" role="tab" aria-selected="false" data-modality="powerjump"><span>05</span>Powerjump<i>↗</i></button>
-            <button class="modality-tab" type="button" role="tab" aria-selected="false" data-modality="funcional"><span>06</span>Funcional & Dance<i>↗</i></button>
-          </div>
-          <div class="modality-detail" aria-live="polite">
-            <div class="modality-visual"><img id="modalityImage" src="assets/img/galeria2.jpg" alt="Área de musculação da Zenith" width="1200" height="1599" loading="lazy"></div>
-            <div class="modality-copy">
-              <p id="modalityTag">Força • Condicionamento • Evolução</p>
-              <h3 id="modalityTitle">Musculação</h3>
-              <p id="modalityDescription">Treino estruturado para ganhar força, melhorar o condicionamento e alcançar resultados com orientação.</p>
-              <a href="https://wa.me/5551990164661?text=Olá!%20Quero%20conhecer%20as%20modalidades%20da%20Zenith." target="_blank" rel="noopener">Experimentar uma modalidade <span>↗</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section schedule-section section-dark" id="horarios" data-section>
       <div class="shell">
         <div class="schedule-intro reveal">
           <p class="kicker">Horários</p>
           <h2>Treino que cabe<br>na sua <span>rotina.</span></h2>
           <div class="opening-hours">
-            <div><span>Seg — Sex</span><strong>05:30 — 22:00</strong></div>
+            <div><span>Seg — Sex</span><strong>05:00 — 22:00</strong></div>
             <div><span>Sábado</span><strong>08:00 — 11:00<br>14:00 — 17:00</strong></div>
+            <div><span>Feriados</span><strong>14:00 — 17:00</strong></div>
             <div><span>Domingo</span><strong>Fechado</strong></div>
           </div>
         </div>

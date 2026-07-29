@@ -205,6 +205,12 @@ Zenith_Site/
         |-- galeria2.jpg
         |-- galeria3.jpg
         |-- galeria4.jpg
+        |-- modalidade-musculacao.jpg
+        |-- modalidade-bodycombat.jpg
+        |-- modalidade-bodypump.jpg
+        |-- modalidade-bodybalance.jpg
+        |-- modalidade-powerjump.jpg
+        |-- modalidade-funcional-dance.jpg
         |-- texture1.png
         |-- texture2.png
         |-- texture3.png
@@ -244,7 +250,15 @@ assets/img/logo.png
 assets/img/galeria1.jpg até galeria4.jpg
 
 - Fotografias reais da academia;
-- Utilizadas no hero, experiência, galeria e modalidades.
+- Utilizadas no hero, experiência e galeria.
+
+assets/img/modalidade-*.jpg
+
+- Seis imagens ilustrativas geradas especificamente para as modalidades;
+- Possuem uma direção fotográfica consistente com preto, grafite e verde;
+- Representam Musculação, BODYCOMBAT, BODYPUMP, BODYBALANCE, POWERJUMP e
+  Funcional & Dance;
+- Foram otimizadas em JPEG para utilização na web.
 
 404.html
 
@@ -493,9 +507,9 @@ O hero possui:
 
 5.5. zntSystem
 
-Esta é a primeira seção após a introdução principal e foi posicionada no início
-da página para que alunos encontrem rapidamente o acesso ao aplicativo de
-treino.
+Esta seção aparece logo depois das modalidades e continua entre os primeiros
+conteúdos da página para que alunos encontrem rapidamente o acesso ao
+aplicativo de treino.
 
 Contém:
 
@@ -574,6 +588,9 @@ Modalidades apresentadas:
 
 A seção utiliza uma interface interativa.
 
+As modalidades são apresentadas imediatamente depois do hero, tornando a parte
+mais visual e interativa uma das primeiras experiências do visitante.
+
 Ao selecionar uma modalidade:
 
 - O botão ativo é atualizado;
@@ -581,15 +598,38 @@ Ao selecionar uma modalidade:
 - O título é alterado;
 - As características são alteradas;
 - A descrição é alterada;
-- O estado acessível aria-selected é atualizado.
+- O estado acessível aria-selected é atualizado;
+- O card sempre retorna para a imagem frontal.
+- No celular, a página conduz suavemente o visitante até o card selecionado.
+
+Ao tocar ou clicar no card:
+
+- A imagem gira em três dimensões;
+- A explicação aparece no verso, sem ficar abaixo da área visível;
+- O visitante pode tocar novamente para retornar à fotografia;
+- O controle funciona com mouse, toque e teclado;
+- O link para experimentar a modalidade só entra na ordem de foco quando o
+  verso está visível.
+
+Em computadores com mouse:
+
+- O card gira automaticamente quando o ponteiro entra na imagem;
+- A fotografia retorna quando o ponteiro deixa o card;
+- Não é necessário clicar;
+- O conteúdo continua acessível pelo teclado.
+
+Os espaçamentos e a altura do card também respondem à altura disponível na
+tela. Em notebooks com menos altura, títulos, margens e o card são reduzidos
+para manter a área interativa visível ao acessar a âncora.
 
 
 5.11. Horários
 
 Funcionamento:
 
-- Segunda a sexta: 05:30 até 22:00;
+- Segunda a sexta: 05:00 até 22:00;
 - Sábado: 08:00 até 11:00 e 14:00 até 17:00;
+- Feriados: 14:00 até 17:00;
 - Domingo: fechado.
 
 Aulas coletivas:
@@ -598,6 +638,14 @@ Aulas coletivas:
 - Exibidas por abas;
 - Atualizadas sem recarregar a página;
 - Apresentam hora, modalidade e duração quando disponível.
+
+Grade atual:
+
+- Segunda: 19:00 BODYCOMBAT e 20:00 POWERJUMP;
+- Terça: 18:15 BODYPUMP e 19:00 BODYPUMP;
+- Quarta: 18:15 Funcional e 19:00 POWERJUMP;
+- Quinta: 12:00 BODYPUMP e 19:00 BODYBALANCE;
+- Sexta: 19:00 BODYPUMP HEAVY.
 
 
 5.12. Contato

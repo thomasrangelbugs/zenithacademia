@@ -205,6 +205,10 @@ Zenith_Site/
         |-- galeria2.jpg
         |-- galeria3.jpg
         |-- galeria4.jpg
+        |-- favicon.png
+        |-- favicon-32.png
+        |-- favicon-192.png
+        |-- apple-touch-icon.png
         |-- modalidade-musculacao.jpg
         |-- modalidade-bodycombat.jpg
         |-- modalidade-bodypump.jpg
@@ -245,7 +249,13 @@ assets/js/app.js
 assets/img/logo.png
 
 - Logo oficial da Zenith;
-- Utilizado no cabeçalho, rodapé, favicon e interface do zntSystem.
+- Utilizado no cabeçalho, rodapé e interface do zntSystem.
+
+assets/img/favicon.png, favicon-32.png, favicon-192.png e apple-touch-icon.png
+
+- Utilizam somente o símbolo quadrado da Zenith;
+- Evitam a distorção do logo horizontal nas abas do navegador;
+- Possuem versões específicas para Chrome, outros navegadores e atalhos móveis.
 
 assets/img/galeria1.jpg até galeria4.jpg
 

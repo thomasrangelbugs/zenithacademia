@@ -34,6 +34,10 @@ Landing page institucional da Zenith Academia, desenvolvida como uma experiênci
 - `sobre.html`, `aulas.html`, `horarios.html`, `primeiro-treino.html` e `contato.html` — redirecionamentos de compatibilidade para as novas seções
 - `robots.txt` e `sitemap.xml` — indexação
 
+## Como usar
+
+Abra `index.html` no navegador (site institucional de uma página). Navegue pelas âncoras do menu, veja planos/aulas/horários, use a calculadora de IMC se estiver na página e fale pelo WhatsApp.
+
 ## Executar localmente
 
 Não há dependências ou etapa de compilação. Abra `index.html` em um navegador moderno ou sirva a pasta em qualquer hospedagem estática.

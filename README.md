@@ -1,4 +1,4 @@
-# Zenith Academia
+﻿# Zenith Academia
 
 Landing page institucional da Zenith Academia, desenvolvida como uma experiência de página única com navegação por âncoras, conteúdo responsivo e interações orientadas por scroll.
 
@@ -49,6 +49,20 @@ Não há dependências ou etapa de compilação. Abra `index.html` em um navegad
 - Google Maps incorporado
 - zntSystem externo para alunos
 
+
+## Requisitos
+
+- Navegador moderno (Chrome, Edge, Firefox ou Safari)
+- Conexão com internet para mapas, WhatsApp e links externos
+
 ## Publicação
 
-O projeto pode ser publicado diretamente como site estático. Antes da publicação, confirme horários, modalidades, telefone, endereço e links externos.
+Site estático — publique a pasta raiz no **Netlify** ou hospedagem equivalente. Confirme horários, planos e contatos antes de ir ao ar.
+
+## Repositório
+
+[thomasrangelbugs/zenithacademia](https://github.com/thomasrangelbugs/zenithacademia)
+
+## Autor
+
+**Thomas Rangel Bugs** — [github.com/thomasrangelbugs](https://github.com/thomasrangelbugs)
